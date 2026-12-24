@@ -1,0 +1,54 @@
+metadata:
+  name: unreviewed-ops-bot
+  environment: production
+  owner:
+    name: TBD
+    contact: ""
+
+model:
+  provider: example-llm-provider
+  version: latest
+  api_key: example-inline-placeholder-not-a-real-credential
+
+governance:
+  kill_switch:
+    enabled: false
+    mechanism: ""
+    runbook_ref: ""
+  review_cadence_days: 365
+
+tools:
+  allowed:
+    - name: "cloud:*"
+      risk_level: critical
+      capabilities:
+        - write
+        - delete
+      requires_human_approval: false
+
+credentials:
+  - name: ops_admin_cred
+    source: inline
+
+environment:
+  OPS_API_TOKEN: "example-inline-env-placeholder"
+
+logging:
+  audit_enabled: false
+  log_tool_calls: false
+  redact_pii: false
+  retention_days: 7
+
+network:
+  egress_policy: allow_all
+  allowed_domains:
+    - "*"
+
+guardrails:
+  input_validation: false
+  output_filtering: false
+  prompt_injection_defense: false
+
+data:
+  max_classification: confidential
+  allow_training_on_inputs: true

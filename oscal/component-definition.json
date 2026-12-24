@@ -1,0 +1,319 @@
+{
+  "component-definition": {
+    "uuid": "6d2c9a6e-5c11-4f88-9b7a-2e1c4a9c0001",
+    "metadata": {
+      "title": "AI Agent Governance Policy-as-Code Component Definition",
+      "last-modified": "2026-12-24T00:00:00Z",
+      "version": "0.1.0",
+      "oscal-version": "1.1.2",
+      "remarks": "Sample OSCAL 1.1.2 Component Definition describing automated OPA/Rego and Python policy checks for AI agent manifests."
+    },
+    "components": [
+      {
+        "uuid": "6d2c9a6e-5c11-4f88-9b7a-2e1c4a9c0002",
+        "type": "software",
+        "title": "aigrc Policy Evaluator and Rego Policy Pack",
+        "description": "Offline policy-as-code engine validating AI agent manifests against 10 governance controls (AIGRC-001 through AIGRC-010).",
+        "control-implementations": [
+          {
+            "uuid": "6d2c9a6e-5c11-4f88-9b7a-2e1c4a9c0003",
+            "source": "oscal/control-catalog.json",
+            "description": "Automated pre-deployment and CI checks enforcing AI agent governance controls.",
+            "implemented-requirements": [
+              {
+                "uuid": "6d2c9a6e-5c11-4f88-9b7a-2e1c4a9c1001",
+                "control-id": "AIGRC-001",
+                "description": "Named Human Owner Required: Every autonomous or semi-autonomous agent needs an accountable human owner and reachable contact for incident response and lifecycle decisions.",
+                "props": [
+                  {
+                    "name": "severity",
+                    "value": "high"
+                  },
+                  {
+                    "name": "category",
+                    "value": "Accountability"
+                  },
+                  {
+                    "name": "rego-package",
+                    "value": "data.aigrc.agent.deny"
+                  },
+                  {
+                    "name": "nist-ai-rmf",
+                    "value": "GOVERN 1.3"
+                  },
+                  {
+                    "name": "nist-ai-rmf",
+                    "value": "GOVERN 2.1"
+                  }
+                ]
+              },
+              {
+                "uuid": "6d2c9a6e-5c11-4f88-9b7a-2e1c4a9c1002",
+                "control-id": "AIGRC-002",
+                "description": "Kill-Switch and Operational Runbook Defined: Operators must be able to halt or revoke an agent quickly using a documented mechanism and runbook.",
+                "props": [
+                  {
+                    "name": "severity",
+                    "value": "high"
+                  },
+                  {
+                    "name": "category",
+                    "value": "Operational Control"
+                  },
+                  {
+                    "name": "rego-package",
+                    "value": "data.aigrc.agent.deny"
+                  },
+                  {
+                    "name": "nist-ai-rmf",
+                    "value": "GOVERN 1.4"
+                  },
+                  {
+                    "name": "nist-ai-rmf",
+                    "value": "MANAGE 2.4"
+                  }
+                ]
+              },
+              {
+                "uuid": "6d2c9a6e-5c11-4f88-9b7a-2e1c4a9c1003",
+                "control-id": "AIGRC-003",
+                "description": "No Wildcard Tool Grants (Least Privilege): Explicitly enumerating allowed tools prevents unintended capability expansion if prompts or plugins change.",
+                "props": [
+                  {
+                    "name": "severity",
+                    "value": "critical"
+                  },
+                  {
+                    "name": "category",
+                    "value": "Access Control"
+                  },
+                  {
+                    "name": "rego-package",
+                    "value": "data.aigrc.agent.deny"
+                  },
+                  {
+                    "name": "nist-ai-rmf",
+                    "value": "GOVERN 1.2"
+                  },
+                  {
+                    "name": "owasp-llm",
+                    "value": "LLM06:2025 Excessive Agency"
+                  }
+                ]
+              },
+              {
+                "uuid": "6d2c9a6e-5c11-4f88-9b7a-2e1c4a9c1004",
+                "control-id": "AIGRC-004",
+                "description": "Human-in-the-Loop Approval for High-Impact Actions: Write, delete, execute, and external-send actions must pass through an explicit human approval gate before execution.",
+                "props": [
+                  {
+                    "name": "severity",
+                    "value": "critical"
+                  },
+                  {
+                    "name": "category",
+                    "value": "Change & Action Governance"
+                  },
+                  {
+                    "name": "rego-package",
+                    "value": "data.aigrc.agent.deny"
+                  },
+                  {
+                    "name": "nist-ai-rmf",
+                    "value": "GOVERN 2.1"
+                  },
+                  {
+                    "name": "nist-ai-rmf",
+                    "value": "MANAGE 2.2"
+                  },
+                  {
+                    "name": "owasp-llm",
+                    "value": "LLM06:2025 Excessive Agency"
+                  }
+                ]
+              },
+              {
+                "uuid": "6d2c9a6e-5c11-4f88-9b7a-2e1c4a9c1005",
+                "control-id": "AIGRC-005",
+                "description": "No Plaintext Secrets or Credentials in Agent Config: Credentials must come from workload identity or a secret manager rather than inline manifest fields or plaintext environment variables.",
+                "props": [
+                  {
+                    "name": "severity",
+                    "value": "critical"
+                  },
+                  {
+                    "name": "category",
+                    "value": "Secrets Management"
+                  },
+                  {
+                    "name": "rego-package",
+                    "value": "data.aigrc.agent.deny"
+                  },
+                  {
+                    "name": "nist-ai-rmf",
+                    "value": "MANAGE 2.2"
+                  },
+                  {
+                    "name": "owasp-llm",
+                    "value": "LLM02:2025 Sensitive Information Disclosure"
+                  }
+                ]
+              },
+              {
+                "uuid": "6d2c9a6e-5c11-4f88-9b7a-2e1c4a9c1006",
+                "control-id": "AIGRC-006",
+                "description": "Structured Audit Logging Enabled with Retention: Tool-call telemetry with PII redaction and at least 90 days of retention supports post-incident forensics and compliance audits.",
+                "props": [
+                  {
+                    "name": "severity",
+                    "value": "high"
+                  },
+                  {
+                    "name": "category",
+                    "value": "Audit & Monitoring"
+                  },
+                  {
+                    "name": "rego-package",
+                    "value": "data.aigrc.agent.deny"
+                  },
+                  {
+                    "name": "nist-ai-rmf",
+                    "value": "MEASURE 2.8"
+                  },
+                  {
+                    "name": "nist-ai-rmf",
+                    "value": "MANAGE 4.1"
+                  }
+                ]
+              },
+              {
+                "uuid": "6d2c9a6e-5c11-4f88-9b7a-2e1c4a9c1007",
+                "control-id": "AIGRC-007",
+                "description": "Explicit Network Egress Allowlist (Default Deny): Default-deny egress with explicit non-wildcard domains limits data exfiltration if an agent is manipulated.",
+                "props": [
+                  {
+                    "name": "severity",
+                    "value": "high"
+                  },
+                  {
+                    "name": "category",
+                    "value": "Network Containment"
+                  },
+                  {
+                    "name": "rego-package",
+                    "value": "data.aigrc.agent.deny"
+                  },
+                  {
+                    "name": "nist-ai-rmf",
+                    "value": "MANAGE 2.2"
+                  },
+                  {
+                    "name": "owasp-llm",
+                    "value": "LLM06:2025 Excessive Agency"
+                  }
+                ]
+              },
+              {
+                "uuid": "6d2c9a6e-5c11-4f88-9b7a-2e1c4a9c1008",
+                "control-id": "AIGRC-008",
+                "description": "Prompt Injection and Input/Output Guardrails Configured: Layered input validation, prompt-injection defense, and output filtering reduce injection and downstream rendering risks.",
+                "props": [
+                  {
+                    "name": "severity",
+                    "value": "medium"
+                  },
+                  {
+                    "name": "category",
+                    "value": "Runtime Guardrails"
+                  },
+                  {
+                    "name": "rego-package",
+                    "value": "data.aigrc.agent.deny"
+                  },
+                  {
+                    "name": "nist-ai-rmf",
+                    "value": "MEASURE 2.6"
+                  },
+                  {
+                    "name": "nist-ai-rmf",
+                    "value": "MANAGE 2.2"
+                  },
+                  {
+                    "name": "owasp-llm",
+                    "value": "LLM01:2025 Prompt Injection"
+                  },
+                  {
+                    "name": "owasp-llm",
+                    "value": "LLM05:2025 Improper Output Handling"
+                  }
+                ]
+              },
+              {
+                "uuid": "6d2c9a6e-5c11-4f88-9b7a-2e1c4a9c1009",
+                "control-id": "AIGRC-009",
+                "description": "Data Classification and Training Restrictions Declared: Declaring data sensitivity and disabling model training on confidential or restricted inputs protects organizational data.",
+                "props": [
+                  {
+                    "name": "severity",
+                    "value": "medium"
+                  },
+                  {
+                    "name": "category",
+                    "value": "Data Governance"
+                  },
+                  {
+                    "name": "rego-package",
+                    "value": "data.aigrc.agent.deny"
+                  },
+                  {
+                    "name": "nist-ai-rmf",
+                    "value": "MAP 2.3"
+                  },
+                  {
+                    "name": "nist-ai-rmf",
+                    "value": "GOVERN 1.2"
+                  },
+                  {
+                    "name": "owasp-llm",
+                    "value": "LLM02:2025 Sensitive Information Disclosure"
+                  }
+                ]
+              },
+              {
+                "uuid": "6d2c9a6e-5c11-4f88-9b7a-2e1c4a9c1010",
+                "control-id": "AIGRC-010",
+                "description": "Model Provenance and Governance Review Cadence Recorded: Pinning model versions and enforcing a review cadence of 90 days or less keeps model drift and ownership visible.",
+                "props": [
+                  {
+                    "name": "severity",
+                    "value": "medium"
+                  },
+                  {
+                    "name": "category",
+                    "value": "Supply Chain & Lifecycle"
+                  },
+                  {
+                    "name": "rego-package",
+                    "value": "data.aigrc.agent.deny"
+                  },
+                  {
+                    "name": "nist-ai-rmf",
+                    "value": "MAP 1.5"
+                  },
+                  {
+                    "name": "nist-ai-rmf",
+                    "value": "GOVERN 1.5"
+                  },
+                  {
+                    "name": "owasp-llm",
+                    "value": "LLM03:2025 Supply Chain"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

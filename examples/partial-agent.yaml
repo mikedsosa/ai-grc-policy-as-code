@@ -1,0 +1,57 @@
+metadata:
+  name: doc-summary-helper
+  environment: staging
+  owner:
+    name: Jordan Lee
+    contact: platform-security@example.com
+
+model:
+  provider: example-llm-provider
+  version: model-2026-06-01
+
+governance:
+  kill_switch:
+    enabled: true
+    mechanism: config-disable-switch
+    runbook_ref: docs/runbooks/doc-helper-stop.md
+  review_cadence_days: 60
+
+tools:
+  allowed:
+    - name: docs.read_page
+      risk_level: low
+      capabilities:
+        - read
+      requires_human_approval: false
+    - name: email.send_digest
+      risk_level: medium
+      capabilities:
+        - external_send
+      requires_human_approval: false
+
+credentials:
+  - name: docs_reader
+    source: workload_identity
+
+environment:
+  LOG_LEVEL: INFO
+
+logging:
+  audit_enabled: true
+  log_tool_calls: true
+  redact_pii: true
+  retention_days: 30
+
+network:
+  egress_policy: allowlist
+  allowed_domains:
+    - docs.internal.example
+
+guardrails:
+  input_validation: true
+  output_filtering: true
+  prompt_injection_defense: true
+
+data:
+  max_classification: internal
+  allow_training_on_inputs: false

@@ -1,0 +1,139 @@
+{
+  "catalog_id": "ai-agent-governance-controls-v1",
+  "version": "0.1.0",
+  "description": "Control catalog mapping AI agent policy-as-code rules (AIGRC-001 through AIGRC-010) to NIST AI RMF 1.0 subcategories and OWASP Top 10 for LLM Applications (2025).",
+  "controls": [
+    {
+      "rule_id": "AIGRC-001",
+      "title": "Named Human Owner Required",
+      "severity": "high",
+      "category": "Accountability",
+      "nist_ai_rmf": [
+        "GOVERN 1.3",
+        "GOVERN 2.1"
+      ],
+      "owasp_llm": [],
+      "rationale": "Every autonomous or semi-autonomous agent needs an accountable human owner and reachable contact for incident response and lifecycle decisions."
+    },
+    {
+      "rule_id": "AIGRC-002",
+      "title": "Kill-Switch and Operational Runbook Defined",
+      "severity": "high",
+      "category": "Operational Control",
+      "nist_ai_rmf": [
+        "GOVERN 1.4",
+        "MANAGE 2.4"
+      ],
+      "owasp_llm": [],
+      "rationale": "Operators must be able to halt or revoke an agent quickly using a documented mechanism and runbook."
+    },
+    {
+      "rule_id": "AIGRC-003",
+      "title": "No Wildcard Tool Grants (Least Privilege)",
+      "severity": "critical",
+      "category": "Access Control",
+      "nist_ai_rmf": [
+        "GOVERN 1.2"
+      ],
+      "owasp_llm": [
+        "LLM06:2025 Excessive Agency"
+      ],
+      "rationale": "Explicitly enumerating allowed tools prevents unintended capability expansion if prompts or plugins change."
+    },
+    {
+      "rule_id": "AIGRC-004",
+      "title": "Human-in-the-Loop Approval for High-Impact Actions",
+      "severity": "critical",
+      "category": "Change & Action Governance",
+      "nist_ai_rmf": [
+        "GOVERN 2.1",
+        "MANAGE 2.2"
+      ],
+      "owasp_llm": [
+        "LLM06:2025 Excessive Agency"
+      ],
+      "rationale": "Write, delete, execute, and external-send actions must pass through an explicit human approval gate before execution."
+    },
+    {
+      "rule_id": "AIGRC-005",
+      "title": "No Plaintext Secrets or Credentials in Agent Config",
+      "severity": "critical",
+      "category": "Secrets Management",
+      "nist_ai_rmf": [
+        "MANAGE 2.2"
+      ],
+      "owasp_llm": [
+        "LLM02:2025 Sensitive Information Disclosure"
+      ],
+      "rationale": "Credentials must come from workload identity or a secret manager rather than inline manifest fields or plaintext environment variables."
+    },
+    {
+      "rule_id": "AIGRC-006",
+      "title": "Structured Audit Logging Enabled with Retention",
+      "severity": "high",
+      "category": "Audit & Monitoring",
+      "nist_ai_rmf": [
+        "MEASURE 2.8",
+        "MANAGE 4.1"
+      ],
+      "owasp_llm": [],
+      "rationale": "Tool-call telemetry with PII redaction and at least 90 days of retention supports post-incident forensics and compliance audits."
+    },
+    {
+      "rule_id": "AIGRC-007",
+      "title": "Explicit Network Egress Allowlist (Default Deny)",
+      "severity": "high",
+      "category": "Network Containment",
+      "nist_ai_rmf": [
+        "MANAGE 2.2"
+      ],
+      "owasp_llm": [
+        "LLM06:2025 Excessive Agency"
+      ],
+      "rationale": "Default-deny egress with explicit non-wildcard domains limits data exfiltration if an agent is manipulated."
+    },
+    {
+      "rule_id": "AIGRC-008",
+      "title": "Prompt Injection and Input/Output Guardrails Configured",
+      "severity": "medium",
+      "category": "Runtime Guardrails",
+      "nist_ai_rmf": [
+        "MEASURE 2.6",
+        "MANAGE 2.2"
+      ],
+      "owasp_llm": [
+        "LLM01:2025 Prompt Injection",
+        "LLM05:2025 Improper Output Handling"
+      ],
+      "rationale": "Layered input validation, prompt-injection defense, and output filtering reduce injection and downstream rendering risks."
+    },
+    {
+      "rule_id": "AIGRC-009",
+      "title": "Data Classification and Training Restrictions Declared",
+      "severity": "medium",
+      "category": "Data Governance",
+      "nist_ai_rmf": [
+        "MAP 2.3",
+        "GOVERN 1.2"
+      ],
+      "owasp_llm": [
+        "LLM02:2025 Sensitive Information Disclosure"
+      ],
+      "rationale": "Declaring data sensitivity and disabling model training on confidential or restricted inputs protects organizational data."
+    },
+    {
+      "rule_id": "AIGRC-010",
+      "title": "Model Provenance and Governance Review Cadence Recorded",
+      "severity": "medium",
+      "category": "Supply Chain & Lifecycle",
+      "nist_ai_rmf": [
+        "MAP 1.5",
+        "GOVERN 1.5"
+      ],
+      "owasp_llm": [
+        "LLM03:2025 Supply Chain"
+      ],
+      "rationale": "Pinning model versions and enforcing a review cadence of 90 days or less keeps model drift and ownership visible."
+    }
+  ]
+}

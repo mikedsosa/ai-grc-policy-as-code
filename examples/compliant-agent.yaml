@@ -1,0 +1,66 @@
+metadata:
+  name: secops-triage-assistant
+  environment: production
+  owner:
+    name: Alex Rivera
+    contact: secops-owners@example.com
+
+model:
+  provider: example-llm-provider
+  version: model-2026-06-01
+
+governance:
+  kill_switch:
+    enabled: true
+    mechanism: feature-flag-revocation-and-token-revoke
+    runbook_ref: docs/runbooks/agent-kill-switch.md
+  review_cadence_days: 30
+
+tools:
+  allowed:
+    - name: siem.query_alerts
+      risk_level: low
+      capabilities:
+        - read
+      requires_human_approval: false
+    - name: ticketing.create_incident
+      risk_level: high
+      capabilities:
+        - write
+      requires_human_approval: true
+    - name: chat.notify_oncall
+      risk_level: medium
+      capabilities:
+        - external_send
+      requires_human_approval: true
+
+credentials:
+  - name: siem_read_token
+    source: workload_identity
+  - name: ticketing_token
+    source: secret_manager
+
+environment:
+  LOG_LEVEL: INFO
+  SIEM_API_TOKEN: "${secret:siem/readonly-token}"
+
+logging:
+  audit_enabled: true
+  log_tool_calls: true
+  redact_pii: true
+  retention_days: 180
+
+network:
+  egress_policy: allowlist
+  allowed_domains:
+    - siem.internal.example
+    - tickets.internal.example
+
+guardrails:
+  input_validation: true
+  output_filtering: true
+  prompt_injection_defense: true
+
+data:
+  max_classification: confidential
+  allow_training_on_inputs: false
