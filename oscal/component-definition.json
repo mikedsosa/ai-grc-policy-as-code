@@ -6,7 +6,7 @@
       "last-modified": "2026-12-24T00:00:00Z",
       "version": "0.1.0",
       "oscal-version": "1.1.2",
-      "remarks": "Sample OSCAL 1.1.2 Component Definition describing automated OPA/Rego and Python policy checks for AI agent manifests."
+      "remarks": "Sample OSCAL 1.1.2 Component Definition describing automated OPA/Rego and Python policy checks for AI agent manifests. The control-implementations source 'oscal/control-catalog.json' is a local starter pointer to a custom local JSON catalog, not an OSCAL 1.1.2 Catalog document."
     },
     "components": [
       {
@@ -124,7 +124,7 @@
                   },
                   {
                     "name": "nist-ai-rmf",
-                    "value": "MANAGE 2.2"
+                    "value": "GOVERN 1.4"
                   },
                   {
                     "name": "owasp-llm",
@@ -151,7 +151,7 @@
                   },
                   {
                     "name": "nist-ai-rmf",
-                    "value": "MANAGE 2.2"
+                    "value": "MEASURE 2.7"
                   },
                   {
                     "name": "owasp-llm",
@@ -205,7 +205,7 @@
                   },
                   {
                     "name": "nist-ai-rmf",
-                    "value": "MANAGE 2.2"
+                    "value": "MEASURE 2.7"
                   },
                   {
                     "name": "owasp-llm",
@@ -236,7 +236,7 @@
                   },
                   {
                     "name": "nist-ai-rmf",
-                    "value": "MANAGE 2.2"
+                    "value": "MEASURE 2.7"
                   },
                   {
                     "name": "owasp-llm",
@@ -298,7 +298,11 @@
                   },
                   {
                     "name": "nist-ai-rmf",
-                    "value": "MAP 1.5"
+                    "value": "MAP 4.1"
+                  },
+                  {
+                    "name": "nist-ai-rmf",
+                    "value": "GOVERN 6.1"
                   },
                   {
                     "name": "nist-ai-rmf",

@@ -47,7 +47,7 @@
       "category": "Change & Action Governance",
       "nist_ai_rmf": [
         "GOVERN 2.1",
-        "MANAGE 2.2"
+        "GOVERN 1.4"
       ],
       "owasp_llm": [
         "LLM06:2025 Excessive Agency"
@@ -60,7 +60,7 @@
       "severity": "critical",
       "category": "Secrets Management",
       "nist_ai_rmf": [
-        "MANAGE 2.2"
+        "MEASURE 2.7"
       ],
       "owasp_llm": [
         "LLM02:2025 Sensitive Information Disclosure"
@@ -85,7 +85,7 @@
       "severity": "high",
       "category": "Network Containment",
       "nist_ai_rmf": [
-        "MANAGE 2.2"
+        "MEASURE 2.7"
       ],
       "owasp_llm": [
         "LLM06:2025 Excessive Agency"
@@ -99,7 +99,7 @@
       "category": "Runtime Guardrails",
       "nist_ai_rmf": [
         "MEASURE 2.6",
-        "MANAGE 2.2"
+        "MEASURE 2.7"
       ],
       "owasp_llm": [
         "LLM01:2025 Prompt Injection",
@@ -127,7 +127,8 @@
       "severity": "medium",
       "category": "Supply Chain & Lifecycle",
       "nist_ai_rmf": [
-        "MAP 1.5",
+        "MAP 4.1",
+        "GOVERN 6.1",
         "GOVERN 1.5"
       ],
       "owasp_llm": [
@@ -135,5 +136,6 @@
       ],
       "rationale": "Pinning model versions and enforcing a review cadence of 90 days or less keeps model drift and ownership visible."
     }
-  ]
+  ],
+  "remarks": "Custom local starter catalog in a project-specific JSON format. It is not an OSCAL 1.1.2 Catalog document (it has no catalog.uuid or catalog.metadata), and the Python evaluator and Component Definition use it only as a local mapping source."
 }

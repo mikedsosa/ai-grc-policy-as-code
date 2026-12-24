@@ -1,4 +1,4 @@
-"""OSCAL 1.1.2 control catalog loader, Assessment Results generator, and validator."""
+"""Local control catalog loader, OSCAL 1.1.2 Assessment Results generator, and validator."""
 
 from __future__ import annotations
 
@@ -26,8 +26,17 @@ def default_component_definition_path() -> Path:
     return repo_root / "oscal" / "component-definition.json"
 
 
+def default_assessment_plan_path() -> Path:
+    """Resolve the repository's default oscal/assessment-plan.json path."""
+    repo_root = Path(__file__).resolve().parents[2]
+    return repo_root / "oscal" / "assessment-plan.json"
+
+
+ASSESSMENT_PLAN_HREF = "oscal/assessment-plan.json"
+
+
 def load_control_catalog(path: str | Path | None = None) -> dict[str, Any]:
-    """Load the JSON control catalog mapping AIGRC rules to NIST AI RMF and OWASP LLM."""
+    """Load the custom local JSON control catalog mapping AIGRC rules to NIST AI RMF and OWASP LLM."""
     catalog_path = Path(path) if path is not None else default_catalog_path()
     return json.loads(catalog_path.read_text(encoding="utf-8"))
 
@@ -113,11 +122,12 @@ def generate_assessment_results(
                 "oscal-version": OSCAL_VERSION,
                 "remarks": (
                     f"Generated offline by aigrc for manifest "
-                    f"{evaluation.manifest_path or 'in-memory'}."
+                    f"{evaluation.manifest_path or 'in-memory'}. "
+                    "import-ap points to the starter Assessment Plan in oscal/assessment-plan.json."
                 ),
             },
             "import-ap": {
-                "href": "oscal/component-definition.json",
+                "href": ASSESSMENT_PLAN_HREF,
             },
             "results": [
                 {
@@ -165,6 +175,10 @@ def validate_assessment_results(doc: dict[str, Any]) -> list[str]:
                 f"Expected oscal-version '{OSCAL_VERSION}', got '{metadata.get('oscal-version')}'."
             )
 
+    import_ap = root.get("import-ap")
+    if isinstance(import_ap, dict) and not import_ap.get("href"):
+        errors.append("Missing required field 'assessment-results.import-ap.href'.")
+
     results = root.get("results", [])
     if not isinstance(results, list) or len(results) == 0:
         errors.append("'assessment-results.results' must be a non-empty list.")
@@ -206,4 +220,36 @@ def validate_component_definition(doc: dict[str, Any]) -> list[str]:
             for field in ("uuid", "type", "title", "description", "control-implementations"):
                 if field not in comp:
                     errors.append(f"Component[{idx}] missing required field '{field}'.")
+    return errors
+
+
+def validate_assessment_plan(doc: dict[str, Any]) -> list[str]:
+    """Validate core OSCAL 1.1.2 Assessment Plan structural requirements."""
+    errors: list[str] = []
+    root = doc.get("assessment-plan")
+    if not isinstance(root, dict):
+        return ["Missing top-level 'assessment-plan' object."]
+
+    for field in ("uuid", "metadata", "import-ssp", "reviewed-controls"):
+        if field not in root:
+            errors.append(f"Missing required field 'assessment-plan.{field}'.")
+
+    metadata = root.get("metadata", {})
+    if isinstance(metadata, dict):
+        for field in ("title", "last-modified", "version", "oscal-version"):
+            if not metadata.get(field):
+                errors.append(f"Missing required metadata field '{field}'.")
+        if metadata.get("oscal-version") != OSCAL_VERSION:
+            errors.append(
+                f"Expected oscal-version '{OSCAL_VERSION}', got '{metadata.get('oscal-version')}'."
+            )
+
+    import_ssp = root.get("import-ssp", {})
+    if isinstance(import_ssp, dict) and not import_ssp.get("href"):
+        errors.append("Missing required field 'assessment-plan.import-ssp.href'.")
+
+    reviewed = root.get("reviewed-controls", {})
+    selections = reviewed.get("control-selections") if isinstance(reviewed, dict) else None
+    if not isinstance(selections, list) or not selections:
+        errors.append("'assessment-plan.reviewed-controls.control-selections' must be a non-empty list.")
     return errors

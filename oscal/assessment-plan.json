@@ -1,0 +1,55 @@
+{
+  "assessment-plan": {
+    "uuid": "6d2c9a6e-5c11-4f88-9b7a-2e1c4a9c2001",
+    "metadata": {
+      "title": "AI Agent Governance Policy-as-Code Starter Assessment Plan",
+      "last-modified": "2026-12-24T00:00:00Z",
+      "version": "0.1.0",
+      "oscal-version": "1.1.2",
+      "remarks": "Minimal starter Assessment Plan for automated, offline policy-as-code evaluation of AI agent manifests against controls AIGRC-001 through AIGRC-010. This starter does not include a System Security Plan, so import-ssp.href is a local starter pointer to oscal/component-definition.json, which describes the automated checks. The component definition in turn points to oscal/control-catalog.json, a custom local starter catalog that is not an OSCAL 1.1.2 Catalog document."
+    },
+    "import-ssp": {
+      "href": "oscal/component-definition.json",
+      "remarks": "Local starter pointer to the Component Definition; no System Security Plan is bundled in this starter."
+    },
+    "reviewed-controls": {
+      "description": "The ten AI agent governance controls checked by the aigrc evaluator and Rego policy pack.",
+      "control-selections": [
+        {
+          "include-controls": [
+            {
+              "control-id": "AIGRC-001"
+            },
+            {
+              "control-id": "AIGRC-002"
+            },
+            {
+              "control-id": "AIGRC-003"
+            },
+            {
+              "control-id": "AIGRC-004"
+            },
+            {
+              "control-id": "AIGRC-005"
+            },
+            {
+              "control-id": "AIGRC-006"
+            },
+            {
+              "control-id": "AIGRC-007"
+            },
+            {
+              "control-id": "AIGRC-008"
+            },
+            {
+              "control-id": "AIGRC-009"
+            },
+            {
+              "control-id": "AIGRC-010"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
